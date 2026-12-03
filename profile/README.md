@@ -66,7 +66,7 @@ Unstarted package names remain provisional; inclusion in research surveys does n
 | `kp-MMseqs2 0.1.0rc1` | `HarrierCluster` | MMseqs2 `20-ae60e` | `MIT` | Quiet-host N=3 & CI verified | Build & 4-workflow parity verified | Open-source RC |
 | `kairyu-core 0.1.0rc1` | *(none)* | Kairyu Core (3 crates) | `MIT OR Apache-2.0` | CI & `28/28` tests + C-ABI | CI & C-ABI verified | Open-source RC |
 
-Linux CI (`ubuntu-24.04-arm` and `ubuntu-24.04`) verifies compilation, wheel or binary packaging, coexistence, and differential parity; dedicated physical Linux server performance and enforced `cgroup` `8 / 16 / 32 / 64 GiB` tier qualification remain planned milestones.
+Linux CI (`ubuntu-24.04-arm` and `ubuntu-24.04`) verifies compilation, wheel or binary packaging, coexistence, and differential parity across all `38` public software repositories (`37` RCs + `kairyu-core`). Dedicated bare-metal Linux `x86-64` qualification (`Intel Xeon E5-1630 v3`, `Ubuntu 26.04.1 LTS`, `Linux 7.0`, `linux_proc_pss_rss`) verified quiet-host `N = 3` performance and `0`-diff parity for all `37` tools, `35/35` chained E2E stages, and live enforced `cgroup v2` (`MemorySwapMax=0`) `8 GiB` and `16 GiB` survival across all `17` real-data mammalian tools (`32 GiB` verified across all `37` tools). Bare-metal Linux `arm64` server throughput and `64 GiB` tiers remain planned milestones.
 
 ## Contribute and governance
 
