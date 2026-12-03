@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a crash, unexpected error, or functional failure
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not upload unpublished genomic data, sensitive research results, credentials, or personally identifiable information. Use public benchmarks or small synthetic fixtures.
+  - type: input
+    id: software_version
+    attributes:
+      label: Software version and commit
+      placeholder: "e.g. kd-Sniffles2 0.2.0rc1 (LagottoSV, commit ...), upstream Sniffles2 v2.8.1"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Architecture and operating system
+      placeholder: "e.g. macOS 27.2 arm64 (Apple M5 Pro) or Ubuntu 24.04 aarch64"
+    validations:
+      required: true
+  - type: input
+    id: dataset_info
+    attributes:
+      label: Dataset characteristics (public or synthetic only)
+      placeholder: "e.g. synthetic BAM, read count, contig count, reference format"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command executed
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior and logs
+    validations:
+      required: true
+  - type: checkboxes
+    id: data_safety
+    attributes:
+      label: Data safety confirmation
+      options:
+        - label: I confirm this report contains zero unpublished genomic data, restricted research results, credentials, or personally identifiable information.
+          required: true

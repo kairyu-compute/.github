@@ -1,0 +1,46 @@
+name: Optimization proposal
+description: Propose a new optimization hypothesis backed by profiling evidence
+title: "[Proposal]: "
+labels: ["enhancement", "research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals should identify a measured bottleneck in an existing project or surveyed upstream bioinformatics tool. Do not attach private datasets.
+  - type: input
+    id: target_project
+    attributes:
+      label: Target software, version, and license
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Target architecture and operating systems
+    validations:
+      required: true
+  - type: textarea
+    id: bottleneck_evidence
+    attributes:
+      label: Profiling or source evidence of bottleneck
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Lowest-complexity intervention hypothesis and expected invariants
+    validations:
+      required: true
+  - type: textarea
+    id: validation_plan
+    attributes:
+      label: Proposed correctness and benchmark verification plan
+    validations:
+      required: true
+  - type: checkboxes
+    id: data_safety
+    attributes:
+      label: Data safety confirmation
+      options:
+        - label: I confirm this proposal contains zero unpublished genomic data, credentials, or PII.
+          required: true

@@ -1,0 +1,53 @@
+name: Memory consumption problem
+description: Report excessive physical footprint, PSS, RSS, OOM, or --memory-budget exceedance
+title: "[Memory]: "
+labels: ["memory"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Specify whether the measurement is macOS physical footprint, Linux PSS, or Linux RSS. Do not upload private genomic files.
+  - type: input
+    id: version
+    attributes:
+      label: Software version and commit
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Architecture, OS, total RAM, and memory metric domain
+    validations:
+      required: true
+  - type: input
+    id: dataset_info
+    attributes:
+      label: Dataset characteristics (contigs, depth, BAM/CRAM, reference size)
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command including thread and memory-budget flags
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected peak memory behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed peak memory and process-tree breakdown
+    validations:
+      required: true
+  - type: checkboxes
+    id: data_safety
+    attributes:
+      label: Data safety confirmation
+      options:
+        - label: I confirm this report contains zero unpublished genomic data, credentials, or PII.
+          required: true

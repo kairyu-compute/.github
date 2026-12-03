@@ -1,0 +1,53 @@
+name: Performance regression
+description: Report slower runtime or scaling degradation compared to baseline or prior release
+title: "[Perf]: "
+labels: ["performance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not upload unpublished datasets or private system paths. State storage type (NVMe SSD, external SSD, HDD), thread count, and warm vs cold cache state.
+  - type: input
+    id: versions
+    attributes:
+      label: Compared versions and commits
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Hardware, CPU, RAM, OS, and storage medium
+    validations:
+      required: true
+  - type: input
+    id: dataset_info
+    attributes:
+      label: Dataset format, size, read count, and contig count
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Benchmark command and flags
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected runtime and CPU behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed repeated-run measurements (wall time, CPU time, imbalance)
+    validations:
+      required: true
+  - type: checkboxes
+    id: data_safety
+    attributes:
+      label: Data safety confirmation
+      options:
+        - label: I confirm this report contains zero unpublished genomic data, credentials, or PII.
+          required: true

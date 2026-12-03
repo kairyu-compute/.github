@@ -1,0 +1,53 @@
+name: Scientific output discrepancy
+description: Report any difference between a Kairyu Compute derivative and its pinned upstream baseline
+title: "[Parity]: "
+labels: ["scientific-parity", "high-priority"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never attach unpublished clinical or research VCF, SNF, BAM, or CRAM files. Describe public datasets or attach minimal synthetic reproductions only.
+  - type: input
+    id: versions
+    attributes:
+      label: Derivative version and pinned upstream version
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Architecture, OS, and active backend (native NEON, scalar, pure Python)
+    validations:
+      required: true
+  - type: input
+    id: dataset_info
+    attributes:
+      label: Public or synthetic dataset characteristics
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact commands for both upstream and derivative runs
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected upstream output
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed discrepancy (comparator JSON diff or record count)
+    validations:
+      required: true
+  - type: checkboxes
+    id: data_safety
+    attributes:
+      label: Data safety confirmation
+      options:
+        - label: I confirm this report contains zero unpublished genomic data, sensitive research results, credentials, or PII.
+          required: true
